@@ -1,0 +1,60 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/procedural_city.gd" id="1_city"]
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(24, 0.5, 24)
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+size = Vector3(24, 0.5, 24)
+
+[sub_resource type="StandardMaterial3D" id="FloorMaterial"]
+albedo_color = Color(0.42, 0.39, 0.32, 1)
+
+[sub_resource type="BoxShape3D" id="ObstacleShape"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxMesh" id="ObstacleMesh"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="ObstacleMaterial"]
+albedo_color = Color(0.68, 0.52, 0.32, 1)
+
+[node name="TestArena" type="Node3D"]
+script = ExtResource("1_city")
+player_path = NodePath("../Player")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-45, -30, 0)
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.25, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("FloorShape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("FloorMesh")
+material_override = SubResource("FloorMaterial")
+
+[node name="ObstacleA" type="StaticBody3D" parent="."]
+position = Vector3(3, 1, -2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObstacleA"]
+shape = SubResource("ObstacleShape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ObstacleA"]
+mesh = SubResource("ObstacleMesh")
+material_override = SubResource("ObstacleMaterial")
+
+[node name="ObstacleB" type="StaticBody3D" parent="."]
+position = Vector3(-3, 1, -5)
+scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObstacleB"]
+shape = SubResource("ObstacleShape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ObstacleB"]
+mesh = SubResource("ObstacleMesh")
+material_override = SubResource("ObstacleMaterial")
