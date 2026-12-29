@@ -10,7 +10,7 @@ Use this file to exchange handoffs, record progress, avoid duplicated work, and 
 
 - Repository: https://github.com/kbybw2772-gif/LAST-ZONE
 - Default branch: `main`
-- Project status: Godot 4.8 stable and third-person perspective are approved; initial player, camera, and test scenes are submitted for review in [PR #4](https://github.com/kbybw2772-gif/LAST-ZONE/pull/4). Linux ARM64 headless checks pass; Windows interactive validation remains pending.
+- Project status: Godot 4.8 stable and third-person perspective are approved; movement prototype and procedural MultiMesh city are in [PR #4](https://github.com/kbybw2772-gif/LAST-ZONE/pull/4). Linux tests pass; Windows interactive validation remains pending.
 - Read first: `AGENTS.md`, `README.md`, and relevant files under `docs/`.
 - Roadmap: `docs/ROADMAP.md`
 - Technical decisions: `docs/TECHNICAL_DECISIONS.md`
@@ -47,7 +47,7 @@ Use this file to exchange handoffs, record progress, avoid duplicated work, and 
 | LZ-003 | Define the minimal third-person movement prototype scope and measurable acceptance tests. | ChatGPT | In progress | Documentation only | Agreed small scope; Godot and third-person perspective remain fixed |
 | LZ-004 | Confirm repository privacy before any original game assets or local project files are uploaded. | Project owner | Needs owner action | GitHub repository settings | Repository set to Private, or owner explicitly accepts Public risk |
 | LZ-005 | Record the approved engine/perspective, propose the movement work breakdown, and add a focused GitHub Issue form. | Manus | Merged | PR #1 | Decision and Issue form merged to `main` |
-| LZ-006 | Build the initial Godot 4.8 third-person player/camera prototype and update Issue #2. | Manus | PR #4 open for review | `feature/third-person-player-prototype`; [Issue #2](https://github.com/kbybw2772-gif/LAST-ZONE/issues/2); [PR #4](https://github.com/kbybw2772-gif/LAST-ZONE/pull/4) | Godot headless import/run and smoke tests pass; visual Windows test pending |
+| LZ-006 | Build the initial Godot 4.8 third-person player/camera prototype and update Issue #2. | Manus | PR #4 open for review | `feature/third-person-player-prototype`; [Issue #2](https://github.com/kbybw2772-gif/LAST-ZONE/issues/2); [PR #4](https://github.com/kbybw2772-gif/LAST-ZONE/pull/4) | Movement smoke test passes; city records 4,953 active instances and 73 draw calls in GUI; Windows test pending |
 
 ## Approved prototype decisions and work plan
 
@@ -65,8 +65,8 @@ Use this file to exchange handoffs, record progress, avoid duplicated work, and 
 | LZ-MOVE-01 | [Issue #2](https://github.com/kbybw2772-gif/LAST-ZONE/issues/2): initialize Godot 4.8 prototype (open; implementation in PR #4) | Manus implements; owner validates Windows compatibility | `project.godot`, `.gitignore`, project folders, `docs/TECHNICAL_DECISIONS.md` | Version recorded; Linux headless tests pass; Windows interactive verification remains pending. |
 | LZ-MOVE-02 | Implement player movement and input map (implemented in PR #4; review pending) | Manus; team review | `scripts/player/player_controller.gd`, input actions in `project.godot` | Forward movement and jump passed a Linux headless smoke test; keyboard behavior still needs owner-device validation. |
 | LZ-MOVE-03 | Implement third-person camera (implemented in PR #4; interactive validation pending) | Manus; owner validates | `scripts/player/third_person_camera.gd` | Mouse orbit and pitch limits are implemented; visual behavior has not yet been verified on Windows. |
-| LZ-MOVE-04 | Build player/test scenes and integrate the prototype (implemented in PR #4; review pending) | Manus; team review | `scenes/player/player.tscn`, `scenes/test/test_arena.tscn`, `scenes/main/prototype.tscn` | Main scene loads headless and player-ground collision is tested; interactive obstacle/camera validation remains pending. |
-| LZ-MOVE-05 | Run acceptance checks, fix defects, and document how to run (partially complete; Windows test pending) | Manus tests; ChatGPT reviews; owner validates Windows | README and relevant docs; issue/PR notes | Record Godot version, test commands/results and known limitations; do not treat headless checks as proof of interactive Windows behavior. |
+| LZ-MOVE-04 | Build player/test scenes and integrate the prototype city (implemented in PR #4; review pending) | Manus; team review | `scenes/player/player.tscn`, `scenes/test/test_arena.tscn`, `scripts/world/procedural_city.gd` | Four recycled segments; 4,953 active instances and 73 GUI draw calls; movement and existing obstacle colliders preserved. |
+| LZ-MOVE-05 | Run acceptance checks, fix defects, and document how to run (partially complete; Windows test pending) | Manus tests; ChatGPT reviews; owner validates Windows | README and relevant docs; issue/PR notes | Headless movement test and GUI city metrics recorded; test interactive controls on Windows before marking platform validation complete. |
 
 ### Coordination boundaries
 
@@ -136,3 +136,13 @@ Append new entries below. Keep each entry concise and evidence-based.
 - Tests run and results: Godot 4.8.0 stable official Linux ARM64; headless editor import passed, main scene run passed, smoke test passed for scene load, ground collision, forward movement, and jump; `git diff --check` passed.
 - Blockers / risks: no interactive Windows test has been run; camera feel, mouse input, and visual collision response remain unverified on the owner’s device. Compatibility renderer remains an initial setting.
 - Next handoff: review PR #4; run the project interactively on Windows before claiming platform compatibility. Do not merge this PR without the owner’s review/decision.
+
+### Manus — 2026-12-29 19:46 UTC
+
+- Task: extend the prototype with a seeded procedural city street using Godot's `MultiMeshInstance3D` equivalent to the requested Three.js instancing approach.
+- Branch / commit / PR: `feature/third-person-player-prototype`; PR #4 remains open for review and is not merged.
+- Files changed: `scripts/world/procedural_city.gd`, `scenes/test/test_arena.tscn`, `README.md`, `docs/ROADMAP.md`, and `TEAM_SYNC.md`.
+- Work completed: generated four recyclable street chunks with variable building shells, framed windows, ledges, pipes, AC units, fire escapes, lamps, overhead cables, and abstract non-branded sign glyphs. Per part category uses one MultiMesh; fog matches the muted sky. Existing player controller, camera, and obstacle collision shapes were left unchanged; street footing extends walkable ground across recycled chunks.
+- Tests run and results: Godot 4.8 Linux ARM64 headless import and scene run succeeded; movement/jump smoke test was rerun separately; recycle test passed with 5,134 active instances across four chunks after moving to z=-288; graphical run reported 4,953 active instances and 73 draw calls/frame. Audio used the dummy driver for clean runtime logging; no GDScript errors.
+- Blockers / risks: no Windows interactive validation yet. Procedural parts are flat-color placeholders without PBR maps. The 73 draw-call metric is from the current Linux graphical run.
+- Next handoff: review updated PR #4 and test camera/input and long-street traversal on Windows; PBR material work remains a later task.

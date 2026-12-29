@@ -1,4 +1,6 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/procedural_city.gd" id="1_city"]
 
 [sub_resource type="BoxShape3D" id="FloorShape"]
 size = Vector3(24, 0.5, 24)
@@ -19,6 +21,8 @@ size = Vector3(2, 2, 2)
 albedo_color = Color(0.68, 0.52, 0.32, 1)
 
 [node name="TestArena" type="Node3D"]
+script = ExtResource("1_city")
+player_path = NodePath("../Player")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-45, -30, 0)
