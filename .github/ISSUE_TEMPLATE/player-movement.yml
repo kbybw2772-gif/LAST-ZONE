@@ -1,0 +1,108 @@
+name: "مهمة حركة اللاعب — منظور الشخص الثالث"
+description: "قالب لمهام التصميم أو التنفيذ أو الاختبار الخاصة بحركة اللاعب والكاميرا في Godot."
+title: "[حركة اللاعب] "
+labels: []
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        استخدم هذا النموذج لمهمة واحدة محددة. قبل البدء، راجع `TEAM_SYNC.md` و`AGENTS.md` ووثائق المشروع. لا تعدل ملفات يعمل عليها وكيل آخر.
+
+  - type: dropdown
+    id: task_type
+    attributes:
+      label: نوع المهمة
+      description: اختر مجالاً واحداً لتسهيل إسناد المهمة ومنع تداخل الملفات.
+      options:
+        - تأسيس مشروع Godot وإعداداته
+        - حركة اللاعب والتحكم
+        - كاميرا الشخص الثالث
+        - مشاهد اللاعب وساحة الاختبار
+        - الدمج والاختبار وإصلاح الأخطاء
+        - توثيق ومراجعة التصميم
+    validations:
+      required: true
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: الهدف
+      description: ما النتيجة المحددة التي يجب أن تحققها هذه المهمة؟
+      placeholder: اكتب هدفاً واحداً قابلاً للتحقق.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: النطاق والسلوك المطلوب
+      description: اذكر السلوك المتوقع، المدخلات، القيود، وما يقع خارج نطاق هذه المهمة.
+      placeholder: |
+        مثال: تحريك الشخصية بلوحة المفاتيح بالنسبة لاتجاه الكاميرا.
+        خارج النطاق: القتال واللمس واللعب الجماعي.
+    validations:
+      required: true
+
+  - type: textarea
+    id: files
+    attributes:
+      label: الملفات المتوقعة
+      description: اذكر الملفات التي ستنشأ أو تتغير، واسم الفرع المقترح.
+      placeholder: |
+        - scripts/player/player_controller.gd
+        - scenes/player/player.tscn
+        الفرع: feature/player-movement-<short-name>
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: الاعتماديات وعقد التكامل
+      description: اذكر المهام أو القرارات التي يجب إنجازها أولاً، وأسماء العقد/المدخلات أو واجهة الربط المتفق عليها.
+      placeholder: "مثال: يتطلب اختيار إصدار Godot واعتماد أسماء عقد Player وCameraPivot."
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: معايير القبول
+      description: اكتب خطوات أو نتائج يمكن التحقق منها لإغلاق المهمة.
+      placeholder: |
+        - [ ] يفتح المشروع دون أخطاء.
+        - [ ] يمكن إعادة تنفيذ الخطوات واختبار السلوك.
+        - [ ] لا توجد أخطاء جديدة في مشهد النموذج.
+    validations:
+      required: true
+
+  - type: textarea
+    id: testing
+    attributes:
+      label: خطة الاختبار والنتائج
+      description: اذكر إصدار Godot والجهاز والأوامر/الخطوات، ثم أضف النتائج بعد التنفيذ. لا تدّعِ نجاح اختبار لم يُجرَ.
+      placeholder: "لم يُختبر بعد — اذكر ما يلزم لتشغيل الاختبار."
+    validations:
+      required: true
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: المخاطر أو القرارات المطلوبة من صاحب المشروع
+      description: اذكر أي غموض أو أثر على اتجاه اللعبة أو التكلفة أو التوافق.
+      placeholder: "لا شيء معروف حالياً، أو اذكر القرار المطلوب بوضوح."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: collaboration
+    attributes:
+      label: قائمة تحقق التعاون
+      options:
+        - label: قرأت أحدث `TEAM_SYNC.md` و`AGENTS.md` والوثائق ذات الصلة.
+          required: true
+        - label: تحققت من عدم وجود وكيل آخر يعمل على الملفات نفسها.
+          required: true
+        - label: سأعمل على فرع مستقل وأفتح Pull Request للمراجعة.
+          required: true
