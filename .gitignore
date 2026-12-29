@@ -1,5 +1,30 @@
-# Object file
-*.o
+# Godot generated files
+.godot/
+.import/
+.export/
 
-# Ada Library Information
+# Build outputs
+build/
+dist/
+exports/
+export.cfg
+export_presets.cfg
+
+# Blender temporary and backup files
+*.blend1
+*.blend2
+*.tmp
+*.bak
+
+# Operating system / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Object files
+*.o
 *.ali
