@@ -24,7 +24,7 @@
 
 ## الأدوات
 
-- **Godot:** المحرك المعتمد للنموذج الأولي؛ سيُوثق رقم الإصدار بعد التحقق منه.
+- **Godot:** الإصدار المستهدف للنموذج الأول هو 4.8 stable مع GDScript.
 - **منظور النموذج الأول:** الشخص الثالث لحركة اللاعب والكاميرا.
 - **Blender:** إنشاء وتعديل النماذج ثلاثية الأبعاد والخامات.
 - **GitHub:** إدارة الإصدارات والمهام والتوثيق.
@@ -33,13 +33,28 @@
 
 ```
 LAST-ZONE/
-├── README.md
-├── .gitignore
-└── docs/
-    ├── PROJECT_OVERVIEW.md
-    ├── ROADMAP.md
-    └── TECHNICAL_DECISIONS.md
+├── project.godot
+├── scenes/
+│   ├── main/prototype.tscn
+│   ├── player/player.tscn
+│   └── test/test_arena.tscn
+├── scripts/player/
+│   ├── player_controller.gd
+│   └── third_person_camera.gd
+├── docs/
+└── .github/ISSUE_TEMPLATE/
 ```
+
+## تشغيل نموذج الحركة
+
+افتح `project.godot` في Godot 4.8 stable وشغّل المشروع. يبدأ النموذج في ساحة اختبار رمادية مع لاعب مؤقت.
+
+- `WASD`: الحركة بالنسبة لاتجاه الكاميرا.
+- `Space`: القفز.
+- حركة الماوس: تدوير كاميرا الشخص الثالث.
+- `Esc`: تحرير مؤشر الماوس؛ انقر داخل نافذة اللعبة لالتقاطه مجدداً.
+
+اختُبر تحميل المشروع وتشغيله headless في بيئة Linux باستخدام Godot 4.8 stable. يلزم اختبار بصري وتفاعلي على جهاز Windows المستهدف.
 
 ## قواعد العمل
 

@@ -10,7 +10,7 @@ Use this file to exchange handoffs, record progress, avoid duplicated work, and 
 
 - Repository: https://github.com/kbybw2772-gif/LAST-ZONE
 - Default branch: `main`
-- Project status: Godot and third-person perspective are approved for the first movement prototype; no playable Godot prototype has been verified in this repository yet.
+- Project status: Godot 4.8 stable and third-person perspective are approved for the first prototype; initial player, camera, and test scenes are on an implementation branch and pass headless movement checks.
 - Read first: `AGENTS.md`, `README.md`, and relevant files under `docs/`.
 - Roadmap: `docs/ROADMAP.md`
 - Technical decisions: `docs/TECHNICAL_DECISIONS.md`
@@ -43,10 +43,11 @@ Use this file to exchange handoffs, record progress, avoid duplicated work, and 
 | ID | Task | Owner | Status | Files / branch | Acceptance criteria |
 |---|---|---|---|---|---|
 | LZ-001 | Inspect the existing local Godot/Blender project and report its exact location, engine version, Git status, and risks. Do not modify files. | Claude Code | Waiting for access/confirmation | Local project only | Written inventory; no files changed |
-| LZ-002 | Research a suitable stable Godot version for the prototype and cite official sources and compatibility trade-offs. | Manus | Ready | Research only | Short sourced recommendation; no code changes |
+| LZ-002 | Research a suitable stable Godot version for the prototype and cite official sources and compatibility trade-offs. | Manus | Completed | Official Godot release archive | Godot 4.8 stable identified as current stable; Windows owner-device check remains pending |
 | LZ-003 | Define the minimal third-person movement prototype scope and measurable acceptance tests. | ChatGPT | In progress | Documentation only | Agreed small scope; Godot and third-person perspective remain fixed |
 | LZ-004 | Confirm repository privacy before any original game assets or local project files are uploaded. | Project owner | Needs owner action | GitHub repository settings | Repository set to Private, or owner explicitly accepts Public risk |
-| LZ-005 | Record the approved engine/perspective, propose the movement work breakdown, and add a focused GitHub Issue form. | Manus | In review | `TEAM_SYNC.md`, `docs/TECHNICAL_DECISIONS.md`, `.github/ISSUE_TEMPLATE/player-movement.yml` | Decision is recorded, tasks are independently scoped, and form is valid YAML |
+| LZ-005 | Record the approved engine/perspective, propose the movement work breakdown, and add a focused GitHub Issue form. | Manus | Merged | PR #1 | Decision and Issue form merged to `main` |
+| LZ-006 | Build the initial Godot 4.8 third-person player/camera prototype and update Issue #2. | Manus | In progress | `feature/third-person-player-prototype`; Issue #2 | Godot headless import/run and smoke tests pass; visual Windows test pending |
 
 ## Approved prototype decisions and work plan
 
@@ -54,14 +55,14 @@ Use this file to exchange handoffs, record progress, avoid duplicated work, and 
 
 - Engine for the initial prototype: **Godot**.
 - Perspective for the first player movement prototype: **third person**.
-- Godot version is not yet selected; choose and verify it before creating `project.godot`.
-- No Godot project or playable prototype has yet been verified in this repository.
+- Target engine version: Godot 4.8 stable; official release date 2026-12-10.
+- `project.godot` and a playable test scene are prepared on `feature/third-person-player-prototype`; Linux ARM64 headless checks pass, while Windows interactive validation remains pending.
 
-### Proposed independently scoped tasks (not yet claimed by implementation agents)
+### Independently scoped tasks and current status
 
 | ID | Task | Suggested owner | Files / scope | Dependencies and acceptance criteria |
 |---|---|---|---|---|
-| LZ-MOVE-01 | [Issue #2](https://github.com/kbybw2772-gif/LAST-ZONE/issues/2): select a stable Godot version and initialize the project (open; unassigned) | Manus researches official version support; owner confirms local compatibility; Claude Code initializes | `project.godot`, `.gitignore`, project folders, `docs/TECHNICAL_DECISIONS.md` | First task. Version is recorded, project opens cleanly, and generated cache/build files are ignored. |
+| LZ-MOVE-01 | [Issue #2](https://github.com/kbybw2772-gif/LAST-ZONE/issues/2): initialize Godot 4.8 prototype (open; work claimed by Manus on branch) | Manus implements; owner validates Windows compatibility | `project.godot`, `.gitignore`, project folders, `docs/TECHNICAL_DECISIONS.md` | Version recorded and Linux headless test passes; Windows interactive verification remains pending. |
 | LZ-MOVE-02 | Implement player movement and input map | Claude Code | `scripts/player/player_controller.gd`, input actions in `project.godot` | Requires LZ-MOVE-01 and agreed node/input contract. Character moves relative to camera-facing direction and collides with ground. |
 | LZ-MOVE-03 | Implement third-person camera | Claude Code or a separate coding agent | `scripts/player/third_person_camera.gd` | Can proceed in parallel with LZ-MOVE-02 after agreeing on the player/camera node contract. Camera follows smoothly and mouse look has sensible pitch limits. |
 | LZ-MOVE-04 | Build player/test scenes and integrate the prototype | Claude Code | `scenes/player/player.tscn`, `scenes/test/test_arena.tscn`, `scenes/main/prototype.tscn` | Requires LZ-MOVE-01 through 03. Project launches into a small arena with temporary geometry, working movement, camera, and collision. |
