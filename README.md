@@ -53,6 +53,8 @@ LAST-ZONE/
 - [نظرة عامة على المشروع](docs/PROJECT_OVERVIEW.md)
 - [خارطة الطريق](docs/ROADMAP.md)
 - [القرارات التقنية](docs/TECHNICAL_DECISIONS.md)
+- [منظومة أدوات الذكاء الاصطناعي والتطوير](docs/AI_TOOLING.md)
+- [تعليمات وكلاء البرمجة](AGENTS.md)
 
 ---
 
