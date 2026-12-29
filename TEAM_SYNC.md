@@ -109,7 +109,7 @@ Append new entries below. Keep each entry concise and evidence-based.
 ### Manus — 2026-12-29 17:10 UTC
 
 - Task: LZ-005 — record owner-approved Godot/third-person decisions, scope the movement prototype, and add an Issue form.
-- Branch / commit / PR: `docs/godot-third-person-plan` / PR pending.
+- Branch / commit / PR: `docs/godot-third-person-plan` / `bfa45f6` / [PR #1](https://github.com/kbybw2772-gif/LAST-ZONE/pull/1) (draft).
 - Files changed: `TEAM_SYNC.md`, `docs/TECHNICAL_DECISIONS.md`, `README.md`, `.github/ISSUE_TEMPLATE/player-movement.yml`.
 - Work completed: documented the approved engine and perspective, proposed five dependent/parallelizable movement tasks, and created a reusable GitHub Issue form.
 - Tests run and results: `git diff --check` passed; Python/PyYAML parsed the Issue form as valid YAML with 10 sections. No Godot runtime or game code was tested or changed.
